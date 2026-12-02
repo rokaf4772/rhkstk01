@@ -162,6 +162,52 @@
   .ag-line .tag { font-size: 10px; line-height: 16px; padding: 0 5px; }
   .ag-sub { color: #64748b; font-size: 12px; }
   .ag-status { font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 4px; align-self: flex-start; }
+
+  /* 주간 보기 (월~일) */
+  .week-view { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .wk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--border); background: #f8fafc; }
+  .wk-range { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+  .wk-status { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 4px; }
+  .wk-stats { display: flex; gap: 6px; }
+  .wk-stats > div { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; text-align: center; min-width: 58px; }
+  .wk-stats b { display: block; font-size: 20px; line-height: 1.1; }
+  .wk-stats span { font-size: 10px; color: #64748b; }
+  .wk-stats .c-s { color: #2563eb; } .wk-stats .c-e { color: #ef4444; } .wk-stats .c-o { color: #d97706; }
+  .wk-row { display: grid; grid-template-columns: minmax(64px, 120px) repeat(7, minmax(0, 1fr)); border-bottom: 1px solid #e2e8f0; min-height: 34px; align-items: stretch; }
+  .wk-row > * { grid-row: 1; }
+  .wk-name { grid-column: 1; padding: 6px 8px; font-size: 12px; display: flex; align-items: center; gap: 3px; border-right: 1px solid var(--border); white-space: nowrap; overflow: hidden; }
+  .wk-name .rk { color: #64748b; }
+  .wk-hdr { position: sticky; top: 0; background: #f1f5f9; z-index: 2; }
+  .wk-day { text-align: center; padding: 5px 0; cursor: pointer; border-right: 1px solid #e2e8f0; }
+  .wk-day:last-child { border-right: none; }
+  .wk-day b { display: block; font-size: 15px; }
+  .wk-day small { font-size: 10px; color: #64748b; }
+  .wk-day.sat b, .wk-day.sat small { color: #0284c7; } .wk-day.sun b, .wk-day.sun small { color: var(--danger); }
+  .wk-day.today b { background: var(--primary); color: #fff; border-radius: 12px; width: 24px; margin: 0 auto; }
+  .wk-count { background: #fafafa; }
+  .wk-cnt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; font-weight: bold; cursor: pointer; border-right: 1px solid #e2e8f0; }
+  .wk-cnt:last-child { border-right: none; }
+  .wk-cnt .v { color: #1d4ed8; } .wk-cnt .o { color: #b45309; } .wk-cnt .z { color: #cbd5e1; }
+  .wk-sec { display: block; background: #f1f5f9; font-size: 12px; font-weight: bold; color: #334155; padding: 5px 10px; min-height: 0; }
+  .wk-none { display: block; color: #94a3b8; font-size: 12px; padding: 10px; min-height: 0; text-align: center; }
+  .wk-bg { border-right: 1px solid #f1f5f9; cursor: pointer; }
+  .wk-bg:last-child { border-right: none; }
+  .wk-bg.today { background: #eff6ff; }
+  .wk-bar { pointer-events: none; z-index: 1; align-self: center; height: 24px; margin: 0 3px; border-radius: 5px; display: flex; align-items: center; gap: 4px; padding: 0 5px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .wk-bar .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+  .wk-bar.cont-l { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .wk-bar.cont-r { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .wk-bar .arr { font-size: 9px; opacity: 0.6; }
+  .wk-out { pointer-events: none; z-index: 1; align-self: center; justify-self: center; font-size: 11px; font-weight: bold; color: #9a3412; background: #fff7ed; border: 1px dashed #f59e0b; border-radius: 4px; padding: 1px 4px; white-space: nowrap; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; }
+  .wk-row.mine .wk-name { font-weight: bold; box-shadow: inset 3px 0 0 #0f172a; }
+  .wk-row.mine .wk-bar { box-shadow: inset 0 0 0 2px #0f172a; }
+  @media (max-width: 600px) {
+    .wk-row { grid-template-columns: 62px repeat(7, minmax(0, 1fr)); }
+    .wk-name { padding: 4px; font-size: 11px; } .wk-name .rk { display: none; }
+    .wk-bar { font-size: 10px; padding: 0 2px; gap: 2px; margin: 0 1px; }
+    .wk-stats > div { min-width: 0; padding: 5px 7px; }
+    .wk-cnt { font-size: 10px; }
+  }
   .ag-empty { text-align: center; color: #94a3b8; padding: 40px 0; font-size: 13px; }
 
   .log-container { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
@@ -299,6 +345,7 @@
           <div class="view-switch">
             <button id="viewBtnMonth" onclick="setCalView('month')">한 달</button>
             <button id="viewBtnTwo" onclick="setCalView('two')">두 달</button>
+            <button id="viewBtnWeek" onclick="setCalView('week')">주간</button>
             <button id="viewBtnList" onclick="setCalView('list')">목록</button>
           </div>
         </div>
@@ -336,6 +383,7 @@
       </div>
 
       <div id="agendaView" class="agenda hidden" style="margin-top: 8px;"></div>
+      <div id="weekView" class="week-view hidden" style="margin-top: 8px;"></div>
     </div>
   </div>
 
@@ -700,14 +748,23 @@
     const removed = outingTypes[idx]; outingTypes.splice(idx, 1); addLog(`[관리자] 외출 종류 삭제 [${removed}]`); syncToFirebase();
   }
 
-  function changeMonth(delta) { currentBaseDate.setMonth(currentBaseDate.getMonth() + delta); renderCalendars(); }
-  function goToday() { currentBaseDate = new Date(); currentBaseDate.setDate(1); renderCalendars(); }
+  let currentWeekStart = null; // 주간 보기의 월요일 (YYYY-MM-DD)
+  function changeMonth(delta) {
+    if (calView === 'week') {
+      currentWeekStart = addDays(currentWeekStart || getMonday(formatDate(new Date())), 7 * delta);
+      const d = new Date(currentWeekStart + 'T00:00:00'); currentBaseDate = new Date(d.getFullYear(), d.getMonth(), 1);
+    } else {
+      currentBaseDate.setMonth(currentBaseDate.getMonth() + delta);
+    }
+    renderCalendars();
+  }
+  function goToday() { currentBaseDate = new Date(); currentBaseDate.setDate(1); currentWeekStart = getMonday(formatDate(new Date())); renderCalendars(); }
 
   // ===== 보기 방식: 한 달 / 두 달 / 목록 (이 기기에서만 기억) =====
   let calView = 'two';
   try {
     const saved = localStorage.getItem('calView');
-    if (saved === 'month' || saved === 'two' || saved === 'list') calView = saved;
+    if (saved === 'month' || saved === 'two' || saved === 'list' || saved === 'week') calView = saved;
     else if (window.innerWidth <= 850) calView = 'month';
   } catch (e) { if (window.innerWidth <= 850) calView = 'month'; }
 
@@ -768,18 +825,33 @@
   function renderCalendars() {
     const y = currentBaseDate.getFullYear(), m = currentBaseDate.getMonth();
     const next = new Date(y, m + 1, 1);
-    document.getElementById('calYearMonth').textContent = calView === 'two'
+    if (!currentWeekStart) currentWeekStart = getMonday(formatDate(new Date()));
+    // 달 보기에서 주간 보기로 넘어갈 때: 보고 있던 달에 오늘이 있으면 이번 주, 아니면 그 달 첫 주
+    if (calView === 'week') {
+      const wk = new Date(currentWeekStart + 'T00:00:00'), wkEnd = new Date(addDays(currentWeekStart, 6) + 'T00:00:00');
+      const inMonth = d => d.getFullYear() === y && d.getMonth() === m;
+      if (!inMonth(wk) && !inMonth(wkEnd)) {
+        const now = new Date();
+        currentWeekStart = (now.getFullYear() === y && now.getMonth() === m) ? getMonday(formatDate(now)) : getMonday(formatDate(new Date(y, m, 1)));
+      }
+    }
+    document.getElementById('calYearMonth').textContent = calView === 'week'
+      ? `${parseInt(currentWeekStart.slice(0, 4), 10)}년 ${parseInt(currentWeekStart.slice(5, 7), 10)}월 주간`
+      : calView === 'two'
       ? `${y}년 ${m + 1}월 ~ ${next.getFullYear() !== y ? next.getFullYear() + '년 ' : ''}${next.getMonth() + 1}월`
       : `${y}년 ${m + 1}월`;
     document.getElementById('viewBtnMonth').classList.toggle('on', calView === 'month');
     document.getElementById('viewBtnTwo').classList.toggle('on', calView === 'two');
     document.getElementById('viewBtnList').classList.toggle('on', calView === 'list');
-    document.getElementById('calendarsWrap').classList.toggle('hidden', calView === 'list');
+    document.getElementById('viewBtnWeek').classList.toggle('on', calView === 'week');
+    document.getElementById('calendarsWrap').classList.toggle('hidden', calView === 'list' || calView === 'week');
+    document.getElementById('weekView').classList.toggle('hidden', calView !== 'week');
     document.getElementById('calBox2').classList.toggle('hidden', calView !== 'two');
     document.getElementById('agendaView').classList.toggle('hidden', calView !== 'list');
 
     const dateEventsMap = buildDateEventsMap();
     if (calView === 'list') { renderAgenda(y, m, dateEventsMap); return; }
+    if (calView === 'week') { renderWeek(dateEventsMap); return; }
     buildMonthGrid(y, m, 'titleCal1', 'gridCal1', dateEventsMap);
     if (calView === 'two') buildMonthGrid(next.getFullYear(), next.getMonth(), 'titleCal2', 'gridCal2', dateEventsMap);
   }
@@ -885,6 +957,107 @@
 
       grid.appendChild(row);
     }
+  }
+
+  // 주간 보기: 월요일~일요일 한 주를 사람별로 정리
+  function addDays(dateStr, n) { const d = new Date(dateStr + 'T00:00:00'); d.setDate(d.getDate() + n); return formatDate(d); }
+  function md(dateStr) { return `${parseInt(dateStr.slice(5, 7), 10)}/${parseInt(dateStr.slice(8), 10)}`; }
+
+  function renderWeek(dateEventsMap) {
+    const wrap = document.getElementById('weekView'); wrap.innerHTML = '';
+    const mon = currentWeekStart, sun = addDays(mon, 6);
+    const days = []; for (let i = 0; i < 7; i++) days.push(addDays(mon, i));
+    const todayStr = formatDate(new Date());
+    const WD = ['월', '화', '수', '목', '금', '토', '일'];
+    const status = getWeekStatus(mon);
+
+    const weekVac = vacations.filter(v => v.endDate >= mon && v.startDate <= sun).slice().sort((a, b) =>
+      a.startDate < b.startDate ? -1 : a.startDate > b.startDate ? 1 : a.endDate < b.endDate ? -1 : a.endDate > b.endDate ? 1 : 0);
+    const weekOut = outings.filter(o => o.date >= mon && o.date <= sun).slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+
+    // 상단 요약
+    const starts = weekVac.filter(v => v.startDate >= mon);
+    const ends = weekVac.filter(v => v.endDate <= sun);
+    let statusHtml = '<span class="wk-status" style="background:#dcfce7; color:#166534;">신청 가능</span>';
+    if (status === 'locked') statusHtml = '<span class="wk-status" style="background:#e2e8f0; color:#475569;">마감완료</span>';
+    else if (status === 'pending') statusHtml = '<span class="wk-status" style="background:#fef08a; color:#854d0e;">마감예정</span>';
+    const people = new Set(weekVac.map(v => v.userSn || v.userName)).size;
+    const head = document.createElement('div'); head.className = 'wk-head';
+    head.innerHTML = `<div><div class="wk-range">${md(mon)} (월) ~ ${md(sun)} (일)</div>${statusHtml}</div>
+      <div class="wk-stats">
+        <div><b>${people}</b><span>이번 주 휴가자</span></div>
+        <div><b class="c-s">${starts.length}</b><span>출영</span></div>
+        <div><b class="c-e">${ends.length}</b><span>복귀</span></div>
+        <div><b class="c-o">${weekOut.length}</b><span>외출</span></div>
+      </div>`;
+    wrap.appendChild(head);
+
+    // 표: 이름 + 월~일
+    const table = document.createElement('div'); table.className = 'wk-table';
+    const addRow = (cls) => { const r = document.createElement('div'); r.className = 'wk-row ' + (cls || ''); table.appendChild(r); return r; };
+
+    const hr = addRow('wk-hdr');
+    hr.innerHTML = `<div class="wk-name">이름</div>` + days.map((d, i) => {
+      const cls = (i === 6 ? 'sun ' : i === 5 ? 'sat ' : '') + (d === todayStr ? 'today' : '');
+      return `<div class="wk-day ${cls}" data-d="${d}"><b>${parseInt(d.slice(8), 10)}</b><small>${WD[i]}</small></div>`;
+    }).join('');
+
+    // 날짜별 인원
+    const cr = addRow('wk-count');
+    cr.innerHTML = `<div class="wk-name">인원</div>` + days.map(d => {
+      const evs = dateEventsMap[d] || [];
+      const v = evs.filter(e => e.type !== 'outing').length, o = evs.filter(e => e.type === 'outing').length;
+      return `<div class="wk-cnt" data-d="${d}">${v ? `<span class="v">휴 ${v}</span>` : ''}${o ? `<span class="o">외 ${o}</span>` : ''}${!v && !o ? '<span class="z">-</span>' : ''}</div>`;
+    }).join('');
+
+    const section = (title) => { const r = addRow('wk-sec'); r.innerHTML = `<div>${title}</div>`; };
+    const bgCells = (row) => days.forEach((d, i) => {
+      const c = document.createElement('div'); c.className = 'wk-bg' + (d === todayStr ? ' today' : '');
+      c.style.gridColumn = String(i + 2); c.dataset.d = d; row.appendChild(c);
+    });
+    const nameCell = (row, x) => {
+      const n = document.createElement('div'); n.className = 'wk-name';
+      n.innerHTML = `<span class="rk">${escHtml(x.userRank)}</span> <b>${escHtml(x.userName)}</b>`; row.appendChild(n);
+    };
+
+    section(`휴가 ${weekVac.length}건`);
+    if (!weekVac.length) { const r = addRow('wk-none'); r.innerHTML = '<div>이번 주 휴가가 없습니다.</div>'; }
+    weekVac.forEach(v => {
+      const row = addRow(isMine(v) ? 'mine' : '');
+      nameCell(row, v); bgCells(row);
+      const s = v.startDate > mon ? v.startDate : mon, e = v.endDate < sun ? v.endDate : sun;
+      const c1 = days.indexOf(s), c2 = days.indexOf(e);
+      const [bg, fg] = personColor(v.userSn || v.userName);
+      const bar = document.createElement('div');
+      bar.className = 'wk-bar' + (v.startDate < mon ? ' cont-l' : '') + (v.endDate > sun ? ' cont-r' : '');
+      bar.style.gridColumn = `${c1 + 2} / ${c2 + 3}`; bar.style.background = bg; bar.style.color = fg;
+      bar.innerHTML = `${v.startDate >= mon ? '<span class="tag s">출</span>' : '<span class="arr">◀</span>'}<span class="txt">${md(v.startDate)} ~ ${md(v.endDate)}</span>${v.endDate <= sun ? '<span class="tag e">복</span>' : '<span class="arr">▶</span>'}`;
+      row.appendChild(bar);
+    });
+
+    section(`외출 ${weekOut.length}건`);
+    if (!weekOut.length) { const r = addRow('wk-none'); r.innerHTML = '<div>이번 주 외출이 없습니다.</div>'; }
+    const outByPerson = {};
+    weekOut.forEach(o => { const k = o.userSn || o.userName; (outByPerson[k] = outByPerson[k] || []).push(o); });
+    Object.values(outByPerson).forEach(list => {
+      const row = addRow(isMine(list[0]) ? 'mine' : '');
+      nameCell(row, list[0]); bgCells(row);
+      list.forEach(o => {
+        const c = days.indexOf(o.date);
+        const chip = document.createElement('div'); chip.className = 'wk-out';
+        chip.style.gridColumn = String(c + 2);
+        chip.textContent = o.outingName.replace('외출', '') || o.outingName;
+        chip.title = o.outingName;
+        row.appendChild(chip);
+      });
+    });
+
+    wrap.appendChild(table);
+
+    // 날짜(열)를 누르면 그날 메모장
+    table.querySelectorAll('[data-d]').forEach(el => {
+      el.onclick = () => { const d = el.dataset.d; openDateDetailModal(d, getWeekStatus(d), dateEventsMap[d] || []); };
+    });
   }
 
   // 목록 보기: 날짜별로 누가 나가고(출영), 들어오고(복귀), 외출하는지 한눈에
@@ -1025,7 +1198,7 @@
     if (!currentUser && !mode.startsWith('deadline')) return alert('일정을 등록하려면 먼저 로그인해주세요.');
     if (currentMode === mode) { resetMode(); return; }
     currentMode = mode; vacationStep = 1; tempVacationStart = null;
-    if (calView === 'list') setCalView('month');
+    if (calView === 'list' || calView === 'week') setCalView('month');
     document.getElementById('btnVacationMode').classList.toggle('active', mode === 'vacation');
     document.getElementById('btnOutingMode').classList.toggle('active', mode === 'outing');
     document.getElementById('btnPendingMode').classList.toggle('pending-active', mode === 'deadline-pending');
